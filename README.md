@@ -30,5 +30,7 @@ Pubblicato con GitHub Pages dalla cartella `docs/`.
 
 ## Convenzioni sui contenuti
 
+- Due lezioni nello stesso giorno: la prima in `AAAA-MM-GG.js`, la seconda in `AAAA-MM-GG-NN.js` (NN = numero della lezione), stessa `data`, `n` diverso.
+
 - Se il prof finisce un argomento (es. una dimostrazione) nella lezione successiva, tutto va nella **prima** delle due lezioni, in un'unica voce, indicando tra parentesi la data in cui è stata completata.
 - Quando sito e appunti differiscono valgono gli appunti; aggiunte non presenti negli appunti vanno dichiarate come tali.

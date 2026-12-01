@@ -43,17 +43,18 @@ const slug = s => s.replace(/\$[^$]*\$/g, m => m.replace(/\\[a-zA-Z]+/g, ' ')).n
   .replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-const LEZ = (window.LEZIONI || []).slice().sort((a, b) => a.data.localeCompare(b.data));
+const LEZ = (window.LEZIONI || []).slice().sort((a, b) => a.data.localeCompare(b.data) || (parseInt(a.n) || 0) - (parseInt(b.n) || 0));
+{ const visti = new Set(); for (const l of LEZ) { l.key = visti.has(l.data) ? l.data + '-' + l.n : l.data; visti.add(l.data); } }
 const VOCI = [];
 const IDS = new Set();
 for (const l of LEZ) {
-  l.id = 'l-' + l.data;
+  l.id = 'l-' + l.key;
   l.voci.forEach(v => {
     if (v.t === 'es' && v.s === 'casa') v.t = 'ex';
     v.g = TIPI[v.t].g;
     v.lez = l;
-    let id = l.data + '-' + slug(v.titolo), n = 2;
-    while (IDS.has(id)) id = l.data + '-' + slug(v.titolo) + '-' + n++;
+    let id = l.key + '-' + slug(v.titolo), n = 2;
+    while (IDS.has(id)) id = l.key + '-' + slug(v.titolo) + '-' + n++;
     IDS.add(id); v.id = id;
     v.cerca = norm(v.titolo + ' ' + v.testo + ' ' + (v.dim || '') + ' ' + TIPI[v.t].lab);
     VOCI.push(v);
@@ -259,13 +260,13 @@ function costruisciPagina() {
     head.innerHTML = `<span class="lez-date">${fmtData(l.data, true)}</span><h2>${esc(l.titolo)}</h2><span class="lez-num">Lezione ${l.n}</span>`;
     const bt = h('button', { class: 'btn' }, 'Ripassa');
     bt.title = 'Ripassa solo questa lezione';
-    bt.addEventListener('click', () => apriRipasso({ lezioni: [l.data] }));
+    bt.addEventListener('click', () => apriRipasso({ lezioni: [l.key] }));
     head.appendChild(bt);
     sec.appendChild(head);
     l.voci.forEach(v => sec.appendChild(costruisciVoce(v)));
     cont.appendChild(sec);
     const li = h('li');
-    li.innerHTML = `<a href="#${l.id}" data-l="${l.id}"><span class="ls-data"><b>${parseData(l.data).getDate()}</b>${MESI[parseData(l.data).getMonth()].slice(0, 3)}</span><span class="ls-tit">${esc(l.titolo)}</span><span class="minibar" data-mb="${l.data}"></span></a>`;
+    li.innerHTML = `<a href="#${l.id}" data-l="${l.id}"><span class="ls-data"><b>${parseData(l.data).getDate()}</b>${MESI[parseData(l.data).getMonth()].slice(0, 3)}</span><span class="ls-tit">${esc(l.titolo)}</span><span class="minibar" data-mb="${l.key}"></span></a>`;
     lista.appendChild(li);
   }
   lista.addEventListener('click', e => { if (e.target.closest('a')) chiudiMenu(); });
@@ -293,7 +294,7 @@ function aggiornaConteggi() {
     <div class="legenda">${[2, 1, 0, -1].map(k => { const x = K.find(z => z.k === k); return `<span><i class="dot ${x.cls}"></i>${x.lab}: <b>${c[k]}</b></span>`; }).join('')}</div>`;
   $('#btn-consigliato').addEventListener('click', () => apriRipasso({ modo: 'consigliato' }));
   LEZ.forEach(l => {
-    const el = document.querySelector(`[data-mb="${l.data}"]`); if (!el) return;
+    const el = document.querySelector(`[data-mb="${l.key}"]`); if (!el) return;
     const cl = distribuzione(l.voci); const t = l.voci.filter(v => VALUTABILI.has(v.g)).length;
     el.innerHTML = barra(cl, t);
   });
@@ -452,13 +453,13 @@ function chiudiFiltri() { $('#filtri-pop').hidden = true; $('#btn-filtri').setAt
 
 /* ================= Ripasso ================= */
 const R = { opz: null, carte: [], i: 0, risposte: new Map(), prima: new Map(), mostrata: false };
-const OPZ_DEF = () => ({ modo: 'consigliato', lezioni: LEZ.map(l => l.data), gruppi: ['def', 'teo', 'ex'], stati: ['0', '1', '-1'], quante: 20, ordine: 'priorita', dim: true, soloEsame: false });
+const OPZ_DEF = () => ({ modo: 'consigliato', lezioni: LEZ.map(l => l.key), gruppi: ['def', 'teo', 'ex'], stati: ['0', '1', '-1'], quante: 20, ordine: 'priorita', dim: true, soloEsame: false });
 let opzSalvate = null;
 try { opzSalvate = JSON.parse(localStorage.getItem('a1-opz') || 'null'); } catch (e) {}
 
 function candidati(o) {
   const lez = new Set(o.lezioni), gr = new Set(o.gruppi), st = new Set(o.stati);
-  return VOCI.filter(v => VALUTABILI.has(v.g) && lez.has(v.lez.data) && gr.has(v.g) && (!o.soloEsame || v.esami) &&
+  return VOCI.filter(v => VALUTABILI.has(v.g) && lez.has(v.lez.key) && gr.has(v.g) && (!o.soloEsame || v.esami) &&
     (o.modo === 'consigliato' ? daRipassare(v.id) : st.has(String(statoDi(v.id)))));
 }
 function priorita(v) { const k = statoDi(v.id); return k === 0 ? 0 : k === 1 ? 1 : k === -1 ? 2 : 3; }
@@ -475,8 +476,8 @@ function preparaCarte(o) {
 function apriRipasso(pre = {}) {
   const o = Object.assign(OPZ_DEF(), opzSalvate || {}, pre.modo ? { modo: pre.modo } : {});
   if (pre.lezioni) { o.lezioni = pre.lezioni; o.modo = 'scelgo'; o.stati = ['0', '1', '-1', '2']; }
-  o.lezioni = o.lezioni.filter(d => LEZ.some(l => l.data === d));
-  if (!pre.lezioni && opzSalvate) { const nuove = LEZ.map(l => l.data).filter(d => !(opzSalvate.tutteViste || []).includes(d)); o.lezioni = [...new Set(o.lezioni.concat(nuove))]; }
+  o.lezioni = o.lezioni.filter(d => LEZ.some(l => l.key === d));
+  if (!pre.lezioni && opzSalvate) { const nuove = LEZ.map(l => l.key).filter(d => !(opzSalvate.tutteViste || []).includes(d)); o.lezioni = [...new Set(o.lezioni.concat(nuove))]; }
   R.opz = o;
   $('#ripasso').hidden = false; document.body.style.overflow = 'hidden';
   if (pre.avvia && preparaCarte(o).length) return avvia();
@@ -491,7 +492,7 @@ function mostraSetup() {
   const o = R.opz;
   $('#rip-bar').style.width = '0'; $('#rip-count').textContent = '';
   const body = $('#rip-body');
-  const nLez = d => VOCI.filter(v => v.lez.data === d && VALUTABILI.has(v.g)).length;
+  const nLez = d => VOCI.filter(v => v.lez.key === d && VALUTABILI.has(v.g)).length;
   body.innerHTML = `<div class="setup">
     <h1>Nuovo ripasso</h1>
     <p>Leggi il titolo, prova a enunciare (e dimostrare) a voce o su un foglio, poi scopri la risposta e valutati. Alla fine i progressi si aggiornano da soli.</p>
@@ -515,7 +516,7 @@ function mostraSetup() {
   const cnt = k => VOCI.filter(v => VALUTABILI.has(v.g) && String(statoDi(v.id)) === k).length;
   ckS.innerHTML = K.map(x => `<label class="check"><input type="checkbox" value="${x.k}" ${o.stati.includes(String(x.k)) ? 'checked' : ''}><i class="dot ${x.cls}"></i>${x.lab}<small>${cnt(String(x.k))}</small></label>`).join('');
   ckG.innerHTML = GRUPPI.filter(g => VALUTABILI.has(g.g)).map(g => `<label class="check"><input type="checkbox" value="${g.g}" ${o.gruppi.includes(g.g) ? 'checked' : ''}><i class="dot" style="background:${g.c}"></i>${g.lab}<small>${VOCI.filter(v => v.g === g.g).length}</small></label>`).join('');
-  ckL.innerHTML = LEZ.slice().reverse().map(l => `<label class="check"><input type="checkbox" value="${l.data}" ${o.lezioni.includes(l.data) ? 'checked' : ''}><span><b>${fmtData(l.data)}</b> ${esc(l.titolo)}</span><small>${nLez(l.data)}</small></label>`).join('');
+  ckL.innerHTML = LEZ.slice().reverse().map(l => `<label class="check"><input type="checkbox" value="${l.key}" ${o.lezioni.includes(l.key) ? 'checked' : ''}><span><b>${fmtData(l.data)}</b> ${esc(l.titolo)}</span><small>${nLez(l.key)}</small></label>`).join('');
   const leggi = () => {
     o.stati = [...ckS.querySelectorAll('input:checked')].map(i => i.value);
     o.gruppi = [...ckG.querySelectorAll('input:checked')].map(i => i.value);
@@ -544,7 +545,7 @@ function mostraSetup() {
 
 function avvia() {
   const o = R.opz;
-  opzSalvate = Object.assign({}, o, { tutteViste: LEZ.map(l => l.data) });
+  opzSalvate = Object.assign({}, o, { tutteViste: LEZ.map(l => l.key) });
   try { localStorage.setItem('a1-opz', JSON.stringify(opzSalvate)); } catch (e) {}
   R.carte = preparaCarte(o); R.i = 0; R.risposte = new Map(); R.prima = new Map();
   R.carte.forEach(v => R.prima.set(v.id, statoDi(v.id)));

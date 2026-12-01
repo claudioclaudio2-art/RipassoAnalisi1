@@ -8,7 +8,7 @@ import hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"
-files = sorted(p for p in (ROOT / "lezioni").glob("*.js") if re.fullmatch(r"\d{4}-\d\d-\d\d\.js", p.name))
+files = sorted(p for p in (ROOT / "lezioni").glob("*.js") if re.fullmatch(r"\d{4}-\d\d-\d\d(-\w+)?\.js", p.name))
 
 parts = ["/* Generato da tools/build.py: non modificare a mano */\n"
          "window.LEZIONI = [];\nvar R = String.raw;\nfunction L(x) { window.LEZIONI.push(x); }\n"]

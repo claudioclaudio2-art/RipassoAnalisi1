@@ -3,7 +3,7 @@ const fs=require('fs'), path=require('path');
 const katex=require('/opt/npm-tools/node_modules/katex');
 const dir=process.argv[2];
 global.LEZIONI=[]; global.R=String.raw; global.L=x=>LEZIONI.push(x);
-const files=fs.readdirSync(dir).filter(f=>/^\d{4}-\d\d-\d\d\.js$/.test(f)).sort();
+const files=fs.readdirSync(dir).filter(f=>/^\d{4}-\d\d-\d\d(-\w+)?\.js$/.test(f)).sort();
 for(const f of files){ const src=fs.readFileSync(path.join(dir,f),'utf8');
   if(src.includes('${')) console.log('ATTENZIONE ${ in',f);
   try{ eval(src) }catch(e){ console.log('ERRORE JS',f,e.message) } }
