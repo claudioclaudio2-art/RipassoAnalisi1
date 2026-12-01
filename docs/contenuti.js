@@ -3077,7 +3077,7 @@ La retta $y = ax+b$, con $a,b\in\mathbb R$, è asintoto obliquo per $f$ a $+\inf
 
 **Dim.** Omessa.` },
 
-{ t: "oss", titolo: R`Schema dello studio di funzione`, testo: R`
+{ t: "es", titolo: R`Studio di funzione: tutti gli step`, testo: R`
 Data $f(x)$ dobbiamo studiare (quando possibile) le seguenti proprietà:
 - **dominio, simmetrie, segno:**
   - $\mathrm{dom}(f) = ?$ (fratte, radici, $\log$, $\tan$, …);
