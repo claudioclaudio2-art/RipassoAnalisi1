@@ -13,7 +13,7 @@ Esempi:
 Osservo che $(2)\Rightarrow(1)$, e quindi mi basta dimostrare la parte **non** ovvia di (2):
 $$\left(\inf_If,\ \sup_If\right)\subseteq f(I).$$
 Fisso $y\in\left(\inf_If,\sup_If\right)$. Devo dimostrare che $y\in f(I)$, cioè che esiste $x\in I$ tale che $y = f(x)$. Abbiamo che
-$$\inf_If\ \underset{①}<\ y\ \underset{②}<\ \sup_If.$$
+$$\inf_If\ \underset{(1)}<\ y\ \underset{(2)}<\ \sup_If.$$
 - ① $\Rightarrow y$ **NON** è un minorante di $f(I)$ $\Rightarrow\exists a\in I$ tale che $\inf_If\le f(a)<y$;
 - ② $\Rightarrow y$ **NON** è un maggiorante di $f(I)$ $\Rightarrow\exists b\in I$ tale che $y<f(b)\le\sup_If$.
 
