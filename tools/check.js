@@ -32,8 +32,8 @@ if(fs.existsSync(fEsami)){
     if(!['def','teo','ex'].includes(d.tipo)) {console.log('TIPO?',w); err++;}
     for(const c of d.chiesta){ const [id,tema,qs]=c.split(' ');
       if(!prove.has(id)||!/^[A-D]$/.test(tema)||!/^(i|ii|iii)$/.test(qs)) {console.log('CHIESTA?',w,c); err++;} }
-    for(const [data,tit] of d.voci){ const l=LEZIONI.find(x=>x.data===data);
-      if(!l||!l.voci.some(v=>v.titolo===tit)) {console.log('VOCE NON TROVATA',w,'->',data,tit); err++;} }
+    for(const [data,tit] of d.voci){ // due lezioni possono avere la stessa data
+      if(!LEZIONI.some(l=>l.data===data&&l.voci.some(v=>v.titolo===tit))) {console.log('VOCE NON TROVATA',w,'->',data,tit); err++;} }
     check(d.q,w); }
   console.log(nd,'domande d\'esame su',prove.size,'appelli');
 }

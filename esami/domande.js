@@ -43,15 +43,15 @@ domande: [
 
 { tipo: "def", q: R`Definizione di massimo globale (o assoluto) di una funzione`,
   chiesta: ["2025-02-10 B i"],
-  voci: [["2026-10-13", "Sup, inf, max, min di una funzione; punti estremanti"]] },
+  voci: [["2026-11-30", "Massimi e minimi globali e locali"], ["2026-10-13", "Sup, inf, max, min di una funzione; punti estremanti"]] },
 
 { tipo: "def", q: R`Definizione di minimo globale (o assoluto) di una funzione`,
   chiesta: ["2025-02-10 C i"],
-  voci: [["2026-10-13", "Sup, inf, max, min di una funzione; punti estremanti"]] },
+  voci: [["2026-11-30", "Massimi e minimi globali e locali"], ["2026-10-13", "Sup, inf, max, min di una funzione; punti estremanti"]] },
 
 { tipo: "def", q: R`Definizione di funzione assolutamente integrabile`,
   chiesta: ["2025-02-10 D i"],
-  voci: [], nota: "Non ancora fatta a lezione." },
+  voci: [], nota: "Non ancora fatta a lezione (riguarda gli integrali impropri)." },
 
 { tipo: "def", q: R`Definizioni di maggiorante di un insieme e di insieme inferiormente limitato in $\mathbb R$`,
   chiesta: ["2026-02-09 A i"],
@@ -72,7 +72,7 @@ domande: [
 /* ---------- Teoremi ---------- */
 { tipo: "teo", q: R`Teorema di Rolle`,
   chiesta: ["2025-01-20 B ii", "2025-02-10 C ii", "2025-06-30 D ii", "2025-09-08 B ii", "2026-01-19 B ii", "2026-06-29 D ii", "2026-09-07 D ii"],
-  voci: [], nota: "Non ancora fatto a lezione." },
+  voci: [["2026-11-30", "Teorema di Rolle"]] },
 
 { tipo: "teo", q: R`Teorema di Weierstrass`,
   chiesta: ["2025-01-20 D ii", "2025-06-30 C ii", "2025-09-08 D ii", "2026-01-19 D ii", "2026-06-29 A ii", "2026-09-07 C ii"],
@@ -80,11 +80,11 @@ domande: [
 
 { tipo: "teo", q: R`Teorema di Lagrange`,
   chiesta: ["2025-01-20 C ii", "2025-06-30 B ii", "2025-09-08 C ii", "2026-01-19 C ii", "2026-06-29 B ii"],
-  voci: [], nota: "Non ancora fatto a lezione." },
+  voci: [["2026-11-30", "Teorema di Lagrange"]] },
 
 { tipo: "teo", q: R`Teorema di Fermat`,
   chiesta: ["2025-01-20 A ii", "2025-06-30 A ii", "2025-09-08 A ii", "2026-09-07 A ii"],
-  voci: [], nota: "Non ancora fatto a lezione." },
+  voci: [["2026-11-30", "Teorema di Fermat"]] },
 
 { tipo: "teo", q: R`Teorema di Bolzano`,
   chiesta: ["2026-01-19 A ii", "2026-09-07 B ii"],
@@ -92,15 +92,15 @@ domande: [
 
 { tipo: "teo", q: R`Teorema Fondamentale del Calcolo Integrale`,
   chiesta: ["2025-02-10 A ii"],
-  voci: [], nota: "Non ancora fatto a lezione." },
+  voci: [], nota: "Non ancora fatto a lezione: il calcolo integrale è iniziato nella lezione 40 (3/12) con l'integrale di Riemann, ma il teorema non c'è ancora." },
 
 { tipo: "teo", q: R`Teorema della media integrale`,
   chiesta: ["2025-02-10 B ii"],
-  voci: [], nota: "Non ancora fatto a lezione." },
+  voci: [], nota: "Non ancora fatto a lezione: il calcolo integrale è iniziato nella lezione 40 (3/12) con l'integrale di Riemann, ma il teorema non c'è ancora." },
 
 { tipo: "teo", q: R`Teorema di Cauchy`,
   chiesta: ["2025-02-10 D ii"],
-  voci: [], nota: "Non ancora fatto a lezione." },
+  voci: [["2026-12-01", "Teorema di Cauchy"]], nota: "Dimostrazione lasciata per esercizio (basta Rolle)." },
 
 { tipo: "teo", q: R`Teorema del Binomio di Newton`,
   chiesta: ["2026-02-09 A ii"],
@@ -133,7 +133,7 @@ domande: [
 
 { tipo: "ex", q: R`Siano $x_0\in\mathbb R$ e $f:\mathbb R\to\mathbb R$ tali che $\lim_{x\to x_0}\sin(f(x)) = 1$. È vero che $\lim_{x\to x_0}f(x) = \frac\pi2$? Se sì dimostrarlo, se no dare un controesempio (negli altri temi con $\cos$ e altri valori).`,
   chiesta: ["2026-01-19 A iii", "2026-01-19 B iii", "2026-01-19 C iii", "2026-01-19 D iii"],
-  voci: [], nota: "Riguarda i limiti (lezioni 11–17), ma non corrisponde a una voce precisa del sito." },
+  voci: [["2026-10-15", "Definizione di limite"]], nota: "Si risolve con i limiti (lezioni 11–17): la risposta è no, basta un controesempio con $f$ costante (es. $f\\equiv\\frac{5\\pi}2$; soluzione aggiunta, non negli appunti)." },
 
 { tipo: "ex", q: R`Siano $a<b$ e $f,g\in C^0([a,b])$ con $f(a)<g(a)$ e $f(b)>g(b)$. Dimostrare che esiste $c\in(a,b)$ tale che $f(c)^4 = f(c)^2g(c)^2$ (varianti negli altri temi).`,
   chiesta: ["2025-01-20 A iii", "2025-01-20 B iii", "2025-01-20 C iii", "2025-01-20 D iii"],
@@ -141,7 +141,7 @@ domande: [
 
 { tipo: "ex", q: R`Sia $f\in C^0([0,1])$ derivabile in $(0,1)$ e $a\in\mathbb R$. Dimostrare che $f'(x) = a$ per ogni $x\in(0,1)$ se e solo se $f(x) = ax-a+f(1)$ per ogni $x\in[0,1]$ (varianti negli altri temi).`,
   chiesta: ["2025-02-10 A iii", "2025-02-10 B iii", "2025-02-10 C iii", "2025-02-10 D iii"],
-  voci: [], nota: "Serve il teorema di Lagrange: non ancora fatto a lezione." },
+  voci: [["2026-11-30", "Teorema di Lagrange"], ["2026-11-30", "Caratterizzazione delle funzioni costanti"]], nota: "Si applica la caratterizzazione delle funzioni costanti (conseguenza di Lagrange) a $g(x) = f(x)-ax$." },
 
 { tipo: "ex", q: R`Sia $f:\mathbb R\to\mathbb R$ derivabile con $f(0) = 2$ e $f(1) = 0$. Dimostrare che esiste $a\in\mathbb R$ tale che $f(a)^2 = a^3$ (varianti negli altri temi).`,
   chiesta: ["2025-06-30 A iii", "2025-06-30 B iii", "2025-06-30 C iii", "2025-06-30 D iii"],
@@ -149,10 +149,10 @@ domande: [
 
 { tipo: "ex", q: R`Sia $f:\mathbb R\to\mathbb R$ derivabile con $\lim_{x\to-\infty}f(x) = -1$, $\lim_{x\to+\infty}f(x) = 1$ e $f'(x)>0$ per ogni $x$. Dimostrare che esiste un unico $a\in\mathbb R$ tale che $f(a) = 0$ (varianti negli altri temi).`,
   chiesta: ["2025-09-08 A iii", "2025-09-08 B iii", "2025-09-08 C iii", "2025-09-08 D iii"],
-  voci: [["2026-11-24", "Derivabile ⇒ continua"], ["2026-11-19", "Teorema di Bolzano (degli zeri)"]], nota: "Bolzano è stato fatto; manca ancora il legame derivata–monotonia." },
+  voci: [["2026-11-24", "Derivabile ⇒ continua"], ["2026-11-19", "Teorema di Bolzano (degli zeri)"], ["2026-12-01", "Relazione tra derivata e monotonia"]], nota: "Esistenza con Bolzano (su un intervallo dove $f$ cambia segno, grazie ai limiti), unicità perché $f'>0$ ⇒ $f$ strettamente crescente." },
 
 { tipo: "ex", q: R`Determinare quanti elementi ha l'insieme $A = \lbrace x\in[0,1] : (3e^x-12x)^3 = 0\rbrace$, giustificando la risposta (varianti negli altri temi).`,
   chiesta: ["2026-06-29 A iii", "2026-06-29 B iii", "2026-06-29 C iii", "2026-06-29 D iii"],
-  voci: [["2026-11-19", "Teorema di Bolzano (degli zeri)"]], nota: "Bolzano è stato fatto; manca ancora lo studio della monotonia con la derivata." },
+  voci: [["2026-11-19", "Teorema di Bolzano (degli zeri)"], ["2026-12-01", "Relazione tra derivata e monotonia"]], nota: "Basta studiare $g(x) = 3e^x-12x$: Bolzano per l'esistenza degli zeri e il segno di $g'$ per la monotonia (quindi per contarli)." },
 
 ]};
