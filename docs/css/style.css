@@ -368,6 +368,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ico-ess{width:1em;height:1em;flex:none;fill:currentColor}
 .esschip{display:inline-flex;align-items:center;gap:4px;font:700 .7rem/1 var(--sans);color:#fff;background:var(--c-att);border:1px solid var(--c-att);padding:.3em .55em;border-radius:999px;white-space:nowrap}
 .esschip.giud{color:var(--c-att);background:var(--c-att-bg)}
-.chip .ico-ess{color:var(--c-att)}
+.chip .ico-ess,.toggle .ico-ess{color:var(--c-att)}
 .essbox{display:flex;gap:8px;align-items:flex-start;margin-top:14px;border:1px solid var(--c-att);border-radius:10px;background:var(--c-att-bg);padding:10px 14px;font-size:.9rem;line-height:1.45}
 .essbox .ico-ess{color:var(--c-att);margin-top:.2em}

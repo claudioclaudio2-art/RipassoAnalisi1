@@ -475,13 +475,13 @@ function chiudiFiltri() { $('#filtri-pop').hidden = true; $('#btn-filtri').setAt
 
 /* ================= Ripasso ================= */
 const R = { opz: null, carte: [], i: 0, risposte: new Map(), prima: new Map(), mostrata: false };
-const OPZ_DEF = () => ({ modo: 'consigliato', lezioni: LEZ.map(l => l.key), gruppi: ['def', 'teo', 'ex'], stati: ['0', '1', '-1'], quante: 20, ordine: 'priorita', dim: true, soloEsame: false });
+const OPZ_DEF = () => ({ modo: 'consigliato', lezioni: LEZ.map(l => l.key), gruppi: ['def', 'teo', 'ex'], stati: ['0', '1', '-1'], quante: 20, ordine: 'priorita', dim: true, soloEsame: false, soloEss: false });
 let opzSalvate = null;
 try { opzSalvate = JSON.parse(localStorage.getItem('a1-opz') || 'null'); } catch (e) {}
 
 function candidati(o) {
   const lez = new Set(o.lezioni), gr = new Set(o.gruppi), st = new Set(o.stati);
-  return VOCI.filter(v => VALUTABILI.has(v.g) && lez.has(v.lez.key) && gr.has(v.g) && (!o.soloEsame || v.esami) &&
+  return VOCI.filter(v => VALUTABILI.has(v.g) && lez.has(v.lez.key) && gr.has(v.g) && (!o.soloEsame || v.esami) && (!o.soloEss || v.essenziale) &&
     (o.modo === 'consigliato' ? daRipassare(v.id) : st.has(String(statoDi(v.id)))));
 }
 function priorita(v) { const k = statoDi(v.id); return k === 0 ? 0 : k === 1 ? 1 : k === -1 ? 2 : 3; }
@@ -530,6 +530,7 @@ function mostraSetup() {
       <div class="opt-row" style="margin-bottom:12px"><span>Ordine</span>${seg('ordine', [['priorita', 'Prima le più deboli'], ['casuale', 'Casuale'], ['cronologico', 'Cronologico']], o.ordine)}</div>
       <div class="opt-row" style="margin-bottom:8px"><label class="toggle"><input type="checkbox" id="opt-dim" ${o.dim ? 'checked' : ''}> Apri subito anche la dimostrazione nella risposta</label></div>
       ${ES.domande.length ? `<div class="opt-row"><label class="toggle"><input type="checkbox" id="opt-esame" ${o.soloEsame ? 'checked' : ''}> Solo voci chieste agli esami (o utili per gli esercizi d’esame)</label></div>` : ''}
+      ${VOCI.some(v => v.essenziale) ? `<div class="opt-row" style="margin-top:8px"><label class="toggle"><input type="checkbox" id="opt-ess" ${o.soloEss ? 'checked' : ''}> ${ICO_ESS}Solo voci “Da sapere assolutamente” (${VOCI.filter(v => v.essenziale).length})</label></div>` : ''}
     </div>
     <div class="start-row"><span class="tot"><b id="n-carte">0</b> voci selezionate</span>
       <button class="btn btn-primary btn-lg" id="btn-avvia"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>Inizia</button></div>
@@ -545,6 +546,7 @@ function mostraSetup() {
     o.lezioni = [...ckL.querySelectorAll('input:checked')].map(i => i.value);
     o.dim = $('#opt-dim').checked;
     o.soloEsame = !!($('#opt-esame') && $('#opt-esame').checked);
+    o.soloEss = !!($('#opt-ess') && $('#opt-ess').checked);
     ckS.hidden = o.modo !== 'scelgo';
     $('#spiega-modo').textContent = o.modo === 'consigliato'
       ? 'Le voci che non sai, che sai male o che non hai mai valutato, più quelle che sapevi ma che è ora di rivedere (dopo 1, 2, 4, 7, 15 giorni).'
