@@ -78,6 +78,16 @@ VOCI.forEach(v => {
   v.esEx = v.esami.some(d => d.tipo === 'ex');
   v.nAppelli = new Set(v.esami.flatMap(d => d.appelli)).size;
 });
+/* "Da sapere assolutamente": definizioni/teoremi usciti in almeno 2 appelli + scelte per giudizio */
+VOCI.forEach(v => {
+  const freq = (v.esami || []).filter(d => d.tipo !== 'ex' && d.appelli.length >= 2);
+  if (freq.length) v.essFreq = Math.max(...freq.map(d => d.appelli.length));
+});
+(ES.essenziali || []).forEach(([data, tit, motivo]) => {
+  const v = VOCI.find(x => x.lez.data === data && x.titolo === tit);
+  if (v && !v.essFreq) v.essGiud = motivo;
+});
+VOCI.forEach(v => { v.essenziale = !!(v.essFreq || v.essGiud); });
 
 /* ================= Progressi ================= */
 const SKEY = 'a1-progressi-v1';
@@ -183,6 +193,16 @@ function chipDim(v) {
 }
 const ICO_ESAME = '<svg class="ico-es" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>';
 const appelliTxt = n => `${n} ${n === 1 ? 'appello' : 'appelli'}`;
+const ICO_ESS = '<svg class="ico-ess" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+function chipEss(v) {
+  if (!v.essenziale) return '';
+  const tit = v.essFreq ? `Da sapere assolutamente: uscita come domanda di teoria in ${appelliTxt(v.essFreq)}` : `Da sapere assolutamente (scelta per importanza, non per frequenza): ${v.essGiud}`;
+  return `<span class="esschip${v.essFreq ? '' : ' giud'}" title="${esc(tit).replace(/"/g, '&quot;')}">${ICO_ESS}Da sapere${v.essFreq ? '' : '*'}</span>`;
+}
+function boxEss(v) {
+  if (!v.essGiud) return '';
+  return `<div class="essbox">${ICO_ESS}<span><b>Da sapere assolutamente</b> (scelta per importanza, non per frequenza agli esami): ${esc(v.essGiud)}</span></div>`;
+}
 function chipEsame(v) {
   if (!v.esami) return '';
   if (v.esDiretta) return `<span class="eschip" title="Chiesta come domanda di teoria in ${appelliTxt(v.nAppelli)}">${ICO_ESAME}All’esame ×${v.nAppelli}</span>`;
@@ -214,7 +234,7 @@ function etichettaDim(v) {
 function costruisciVoce(v) {
   const d = h('details', { class: 'voce' + (v.esDiretta ? ' esame' : ''), id: v.id, 'data-t': v.t === 'ex' ? 'ex' : v.t });
   const s = h('summary');
-  s.innerHTML = `<span class="v-head"><span class="v-tags"><span class="tag">${TIPI[v.t].lab}</span>${chipDim(v)}${chipEsame(v)}</span><span class="v-tit">${titoloHTML(v)}</span></span>` +
+  s.innerHTML = `<span class="v-head"><span class="v-tags"><span class="tag">${TIPI[v.t].lab}</span>${chipEss(v)}${chipDim(v)}${chipEsame(v)}</span><span class="v-tit">${titoloHTML(v)}</span></span>` +
     (VALUTABILI.has(v.g) ? `<span class="k-pill" data-k="${statoDi(v.id)}" title="${KLAB[statoDi(v.id)]}"></span>` : '<span></span>') + CHEV;
   d.appendChild(s);
   d.addEventListener('toggle', () => { if (d.open && !d.dataset.pronto) riempiVoce(v, d); });
@@ -229,7 +249,7 @@ function riempiVoce(v, d) {
   html += `<div class="testo">${md(v.testo)}</div>`;
   if (v.fig && window.FIGURE && FIGURE[v.fig]) html += `<div class="fig">${FIGURE[v.fig]}</div>`;
   if (v.dim) html += `<details class="dimbox" data-tipo="${v.g === 'ex' ? 'sol' : 'dim'}"><summary>${CHEV}${etichettaDim(v)}</summary><div class="testo">${md(v.dim)}</div></details>`;
-  html += boxEsami(v);
+  html += boxEss(v) + boxEsami(v);
   if (VALUTABILI.has(v.g)) {
     html += `<div class="v-rate"><span>Come la sai?</span>` +
       K.slice(0, 3).map(x => `<button class="rate" data-k="${x.k}" aria-pressed="${statoDi(v.id) === x.k}"><i class="dot ${x.cls}"></i>${x.lab}</button>`).join('') +
@@ -330,11 +350,12 @@ function costruisciChipTipo() {
   // filtro esami
   const ce = $('#chips-esame');
   const scelte = [
+    ['ess', 'Da sapere assolutamente', 'Le voci più probabili come domande (i) e (ii): uscite in almeno 2 appelli, più quelle scelte per importanza (segnate con *)', v => v.essenziale],
     ['dir', 'Chieste all’esame', 'Definizioni e teoremi chiesti come domanda di teoria (quesiti i e ii)', v => v.esDiretta],
     ['ex', 'Utili per esercizi d’esame', 'Voci che servono per un esercizio di teoria (quesito iii)', v => v.esEx],
   ];
   for (const [k, lab, tit, f] of scelte) {
-    const b = h('button', { class: 'chip', 'aria-pressed': filtri.esame.has(k), 'data-f': 'e:' + k, style: '--chip-c:var(--c-esame)', title: tit }, `${k === 'dir' ? ICO_ESAME : ''}${lab}<span class="n">${VOCI.filter(f).length}</span>`);
+    const b = h('button', { class: 'chip', 'aria-pressed': filtri.esame.has(k), 'data-f': 'e:' + k, style: '--chip-c:var(--c-esame)', title: tit }, `${k === 'dir' ? ICO_ESAME : k === 'ess' ? ICO_ESS : ''}${lab}<span class="n">${VOCI.filter(f).length}</span>`);
     b.addEventListener('click', () => { toggleSet(filtri.esame, k); b.setAttribute('aria-pressed', filtri.esame.has(k)); applicaFiltri(); });
     ce.appendChild(b);
   }
@@ -376,7 +397,7 @@ function costruisciPannelloEsami() {
 function passaFiltri(v) {
   if (filtri.gruppi.size && !filtri.gruppi.has(v.g)) return false;
   if (filtri.dim && !(v.dim && v.s === 'dim' && v.g !== 'ex')) return false;
-  if (filtri.esame.size && !((filtri.esame.has('dir') && v.esDiretta) || (filtri.esame.has('ex') && v.esEx))) return false;
+  if (filtri.esame.size && !((filtri.esame.has('dir') && v.esDiretta) || (filtri.esame.has('ex') && v.esEx) || (filtri.esame.has('ess') && v.essenziale))) return false;
   if (filtri.stati.size) {
     if (!VALUTABILI.has(v.g)) return false;
     const k = String(statoDi(v.id));
@@ -413,6 +434,7 @@ function etichetteFiltri() {
   if (filtri.dim) out.push(['dim', 'Con dimostrazione']);
   K.forEach(x => { if (filtri.stati.has(String(x.k))) out.push(['s:' + x.k, x.lab]); });
   if (filtri.stati.has('oggi')) out.push(['s:oggi', 'Da ripassare oggi']);
+  if (filtri.esame.has('ess')) out.push(['e:ess', 'Da sapere assolutamente']);
   if (filtri.esame.has('dir')) out.push(['e:dir', 'Chieste all’esame']);
   if (filtri.esame.has('ex')) out.push(['e:ex', 'Utili per esercizi d’esame']);
   return out;
@@ -570,7 +592,7 @@ function mostraCarta() {
   $('#rip-body').innerHTML = `
     <article class="carta" style="--c:${col}">
       <div class="c-meta"><span class="tag" style="--c:${col};--cb:color-mix(in srgb,${col} 14%,var(--card))">${TIPI[v.t].lab}</span>
-        ${chipDim(v)}${chipEsame(v)}<span>Lezione del ${fmtData(v.lez.data, true)}</span>
+        ${chipEss(v)}${chipDim(v)}${chipEsame(v)}<span>Lezione del ${fmtData(v.lez.data, true)}</span>
         <span class="prima"><i class="dot ${K.find(x => x.k === k).cls}"></i> ${KLAB[k]}</span>${R.risposte.has(v.id) ? `<span class="gia">Ora: ${KLAB[R.risposte.get(v.id)]}</span>` : ''}</div>
       <h2>${titoloHTML(v)}</h2>
       <div class="consegna">${consegna(v)}</div>
@@ -588,7 +610,7 @@ function rivela() {
   let html = `<div class="risposta"><div class="lab">${v.g === 'def' ? 'Definizione' : v.g === 'ex' ? 'Testo' : 'Enunciato'}</div><div class="testo">${md(v.testo)}</div>`;
   if (v.fig && FIGURE[v.fig]) html += `<div class="fig">${FIGURE[v.fig]}</div>`;
   if (v.dim) html += `<details class="dimbox" data-tipo="${v.g === 'ex' ? 'sol' : 'dim'}" ${R.opz.dim ? 'open' : ''}><summary>${CHEV}${etichettaDim(v)}</summary><div class="testo">${md(v.dim)}</div></details>`;
-  html += boxEsami(v) + '</div>';
+  html += boxEss(v) + boxEsami(v) + '</div>';
   $('#risp').innerHTML = html;
   const gia = R.risposte.get(v.id);
   $('#azioni').innerHTML = K.slice(0, 3).map((x, i) => `<button class="voto${gia === x.k ? ' scelto' : ''}" data-k="${x.k}">${x.lab}<kbd>${i + 1}</kbd></button>`).join('') +

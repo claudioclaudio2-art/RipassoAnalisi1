@@ -35,6 +35,8 @@ if(fs.existsSync(fEsami)){
     for(const [data,tit] of d.voci){ // due lezioni possono avere la stessa data
       if(!LEZIONI.some(l=>l.data===data&&l.voci.some(v=>v.titolo===tit))) {console.log('VOCE NON TROVATA',w,'->',data,tit); err++;} }
     check(d.q,w); }
+  for(const [data,tit] of (E.essenziali||[])){
+    if(!LEZIONI.some(l=>l.data===data&&l.voci.some(v=>v.titolo===tit))) {console.log('ESSENZIALE NON TROVATA',data,tit); err++;} }
   console.log(nd,'domande d\'esame su',prove.size,'appelli');
 }
 console.log(files.length,'lezioni,',LEZIONI.reduce((a,l)=>a+l.voci.length,0),'voci,',n,'formule,',err,'errori');

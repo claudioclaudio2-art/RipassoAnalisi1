@@ -7,6 +7,7 @@
  *   chiesta elenco "AAAA-MM-GG TEMA QUESITO", es. "2025-01-20 A i"
  *   voci    voci del sito collegate: [data lezione, titolo esatto della voce]
  *   nota    (facoltativa) spiegazione, es. se l'argomento non è ancora stato fatto
+ * essenziali: voci "da sapere assolutamente" scelte per giudizio (vedi sotto).
  *
  * Dopo una modifica: python3 tools/build.py (e node tools/check.js lezioni per controllare i collegamenti).
  */
@@ -20,6 +21,34 @@ prove: [
   { id: "2026-02-09", aa: "2025/26", fonte: "esami25-26.pdf" },
   { id: "2026-06-29", aa: "2025/26", fonte: "esami25-26.pdf" },
   { id: "2026-09-07", aa: "2025/26", fonte: "esami25-26.pdf" },
+],
+/* ---------- "Da sapere assolutamente" ----------
+ * Il filtro mostra in automatico le voci collegate a definizioni e teoremi (quesiti i e ii)
+ * usciti in almeno 2 appelli. Qui sotto quelle aggiunte per giudizio (mai uscite o uscite
+ * una sola volta, ma centrali nel corso): [data lezione, titolo esatto della voce, motivo].
+ */
+essenziali: [
+  ["2026-10-02", R`Completezza di $\mathbb R$ (1ª forma: elemento separatore)`, "Uscita nel 2026; è il fondamento di tutto il corso."],
+  ["2026-10-01", "Binomio di Newton", "Uscito nel 2026; enunciato breve e classico."],
+  ["2026-10-05", "Estremo superiore e inferiore", "Definizione centrale; agli esami è uscita la vicina «maggiorante / insieme limitato»."],
+  ["2026-10-13", "Punto di accumulazione", "Serve per definire il limite ed è uscito nei quesiti (iii)."],
+  ["2026-10-15", "Unicità del limite", "Primo teorema sui limiti, molto classico."],
+  ["2026-10-20", "Permanenza del segno", "Teorema base sui limiti, usato ovunque (anche in Fermat)."],
+  ["2026-10-22", "Teorema dei due carabinieri", "Uscito nel 2026."],
+  ["2026-11-03", "Limite di una successione", "Definizione centrale, gemella del limite di funzione (uscito 5 volte)."],
+  ["2026-11-05", "Teorema di Bolzano–Weierstrass", "Uscito nel 2026."],
+  ["2026-11-09", "Esistenza del limite per successioni monotone", "Teorema classico, base per le serie a termini positivi."],
+  ["2026-11-09", "Serie numerica", "Definizione di serie convergente: le serie sono uno degli esercizi fissi."],
+  ["2026-11-10", "Condizione necessaria per la convergenza", "Teorema base sulle serie."],
+  ["2026-11-10", "Criterio del confronto per serie", "Criterio principale per le serie; agli esami è uscita la condensazione di Cauchy."],
+  ["2026-11-23", "Teorema dei valori intermedi", "Stessa famiglia di Bolzano e Weierstrass, che escono spesso."],
+  ["2026-11-24", "Derivabile ⇒ continua", "Collega le due definizioni più chieste (continua e derivabile)."],
+  ["2026-11-30", "Massimi e minimi globali e locali", "Uscita nel 2025 (massimo e minimo globale)."],
+  ["2026-12-01", "Teorema di Cauchy", "Uscito nel 2025; stessa famiglia di Rolle e Lagrange."],
+  ["2026-12-01", "Relazione tra derivata e monotonia", "Serve in molti quesiti (iii) e nello studio di funzione."],
+  ["2026-12-01", "Teorema di De l'Hôpital", "Teorema del calcolo differenziale molto noto, non ancora uscito."],
+  ["2026-12-01", "Formula di Taylor con resto di Peano", "Gli sviluppi di Taylor sono in ogni tema d'esame."],
+  ["2026-12-03", "Funzione integrabile secondo Riemann", "Gli ultimi appelli chiedono definizioni sugli integrali (primitiva, assolutamente integrabile)."],
 ],
 domande: [
 
