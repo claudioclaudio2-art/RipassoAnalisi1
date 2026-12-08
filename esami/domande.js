@@ -68,7 +68,7 @@ domande: [
 
 { tipo: "def", q: R`Definizione di funzione primitiva`,
   chiesta: ["2025-02-10 A i", "2025-06-30 A i", "2026-06-29 B i", "2026-09-07 D i"],
-  voci: [], nota: "Non ancora fatta a lezione." },
+  voci: [["2026-12-07", "Primitiva"]] },
 
 { tipo: "def", q: R`Definizione di massimo globale (o assoluto) di una funzione`,
   chiesta: ["2025-02-10 B i"],
@@ -121,11 +121,11 @@ domande: [
 
 { tipo: "teo", q: R`Teorema Fondamentale del Calcolo Integrale`,
   chiesta: ["2025-02-10 A ii"],
-  voci: [], nota: "Non ancora fatto a lezione: il calcolo integrale è iniziato nella lezione 40 (3/12) con l'integrale di Riemann, ma il teorema non c'è ancora." },
+  voci: [["2026-12-07", "Teorema fondamentale del calcolo integrale (TFCI)"], ["2026-12-07", "Corollario del TFCI"]] },
 
 { tipo: "teo", q: R`Teorema della media integrale`,
   chiesta: ["2025-02-10 B ii"],
-  voci: [], nota: "Non ancora fatto a lezione: il calcolo integrale è iniziato nella lezione 40 (3/12) con l'integrale di Riemann, ma il teorema non c'è ancora." },
+  voci: [["2026-12-07", "Teorema della media integrale"]] },
 
 { tipo: "teo", q: R`Teorema di Cauchy`,
   chiesta: ["2025-02-10 D ii"],
