@@ -80,7 +80,7 @@ domande: [
 
 { tipo: "def", q: R`Definizione di funzione assolutamente integrabile`,
   chiesta: ["2025-02-10 D i"],
-  voci: [], nota: "Non ancora fatta a lezione (riguarda gli integrali impropri)." },
+  voci: [["2026-12-14", "Funzione assolutamente integrabile"]] },
 
 { tipo: "def", q: R`Definizioni di maggiorante di un insieme e di insieme inferiormente limitato in $\mathbb R$`,
   chiesta: ["2026-02-09 A i"],
