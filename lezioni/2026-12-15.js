@@ -76,6 +76,22 @@ per ogni $t\in I$, dove $A\in\mathcal C^1(I)$ è una **qualunque** primitiva di 
 
 **Dim.** Omessa, vedere fogli esercizi settimanali.` },
 
+{ t: "oss", titolo: R`Formula senza $t_0$: integrale generale (vista solo con Barilari, 18/12)`, testo: R`
+**Non è negli appunti del prof:** questa forma è stata vista solo nella lezione di esercizi con Barilari del 18/12/2026.
+
+Se non c'è una condizione iniziale e si chiedono **tutte** le soluzioni (integrale generale) di $u'(t) = a(t)\,u(t)+b(t)$, si usa
+$$\boxed{\ u(t) = e^{A(t)}\left(c+\int e^{-A(t)}\,b(t)\,dt\right),\qquad c\in\mathbb R\ }$$
+con $A(t) = \int a(t)\,dt$ (una primitiva qualsiasi, senza costante). Si può anche scrivere
+$$u(t) = \underbrace{c\,e^{A(t)}}_{\text{tutte le sol. dell'omogenea}}+\underbrace{e^{A(t)}\int e^{-A(t)}\,b(t)\,dt}_{\text{una soluzione particolare}}.$$
+
+- **Problema di Cauchy** (c'è $u(t_0) = u_0$): va bene la formula del teorema sopra, con $t_0$. In alternativa si usa questa e poi si impone $u(t_0) = u_0$ per trovare $c$: il risultato è lo stesso. Gli svolgimenti ufficiali degli appelli usano la formula con $t_0$.
+- **Integrale generale** (nessuna condizione iniziale): serve questa. È la formula con $t_0$ in cui $u_0$ diventa una costante libera $c$.
+
+**Da dove viene (Barilari): variazione delle costanti.** Le soluzioni di $u' = a(t)u$ sono $c\,e^{A(t)}$. Si cerca $u_p(t) = c(t)\,e^{A(t)}$: sostituendo, i termini con $c(t)$ si cancellano e resta $c'(t)\,e^{A(t)} = b(t)$, quindi $c(t) = \int e^{-A(t)}b(t)\,dt$.
+
+**Esempio (Barilari).** $u' = t\,u+t$: $a(t) = t$, $A(t) = \frac{t^2}2$, $\int e^{-t^2/2}\,t\,dt = -e^{-t^2/2}$, quindi
+$$u(t) = e^{t^2/2}\left(c-e^{-t^2/2}\right) = -1+c\,e^{t^2/2},\qquad c\in\mathbb R.$$` },
+
 { t: "es", titolo: R`Formula risolutiva per $u' = ku$, $u(0) = 1$`, testo: R`
 $$\begin{cases}u'(t) = k\,u(t) & \forall t\in\mathbb R\\ u(0) = 1\end{cases}$$
 con $a(t) = k$, $b(t) = 0$, $t_0 = 0$, $u_0 = 1$. Siccome $a(t) = k\in\mathcal C^0(\mathbb R)$, posso prendere $A(t) = kt$ $\forall t\in\mathbb R$. Allora per il teorema sopra **la** soluzione è
