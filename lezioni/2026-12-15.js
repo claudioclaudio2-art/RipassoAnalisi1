@@ -125,4 +125,27 @@ In questo caso $a(t) = t^2$ e $b(u) = u$ $\forall u\in J$, e quindi $B(u) = \int
 
 Osservare che in effetti questo è un altro modo per risolvere le EDO lineari **OMOGENEE**.` },
 
+{ t: "oss", titolo: R`Separabili: il metodo di Barilari (lezione di esercizi del 18/12)`, testo: R`
+**Non è negli appunti del prof:** questo modo di scrivere i conti è stato visto solo con Barilari il 18/12/2026. Il risultato è lo stesso del teorema sopra.
+
+Barilari scrive la EDO come $u' = f(t)\,g(u)$ (è la $u' = a(t)\,b(u)$ del prof con altre lettere: attenzione, nelle lineari $b(t)$ è invece il termine noto). Scrive $u' = \frac{du}{dt}$, "separa" e integra:
+$$\boxed{\ \int\frac{du}{g(u)} = \int f(t)\,dt+c\ }$$
+È la stessa cosa di $B(u(t)) = A(t)+c$ con $B = \int\frac1b$, $A = \int a$. Poi impone la condizione iniziale per trovare $c$ e ricava $u(t)$.
+
+Il calcolo è comodo, ma va fatto **dentro** i passi del teorema del prof:
+1. **Prima le soluzioni costanti:** $u\equiv\bar u$ con $g(\bar u) = 0$ (per queste non si può dividere).
+2. **Se $u_0$ è una di queste costanti**, la soluzione è $u(t) = u_0$ (primo punto del teorema), unica se $g\in\mathcal C^1$. Non si sostituisce nella formula separata.
+3. Altrimenti si separa e si integra, **tenendo i moduli** nei logaritmi.
+4. Si impone $u(t_0) = u_0$ e si scrive l'**intervallo massimale** (radici $\ge0$, argomenti dei log $>0$, denominatori $\neq0$).
+
+**Esempio (Barilari, appello 29/06/2026).** $u' = \dfrac{2e^t}{4e^t+5}\sqrt{9-u}$, $u(0) = 8$. Costante: $u\equiv9$. Separando:
+$$-2\sqrt{9-u} = \tfrac12\log(4e^t+5)+c,\qquad u(0) = 8\Rightarrow c = -2-\tfrac12\log9,$$
+$$u(t) = 9-\left[1+\tfrac14\log\frac{9}{4e^t+5}\right]^2\qquad\text{per } t\le\log\frac{9e^4-5}4.$$` },
+
+{ t: "att", titolo: R`Errori da evitare negli esercizi del 18/12 (separabili)`, testo: R`
+Correzioni agli appunti della lezione di Barilari del 18/12/2026, confrontati con gli svolgimenti ufficiali.
+- **29/06/2026:** da $9-u = X^2$ segue $u = 9-X^2$. Negli appunti c'è $9+X^2$, che è sbagliato. Manca anche la condizione $X\ge0$, che dà l'intervallo $t\le\log\frac{9e^4-5}4$.
+- **07/09/2026, punto (ii)** ($u' = \frac{u^2-4}{t^2+1}$): $\int\frac{du}{u^2-4} = \frac14\log\left|\frac{u-2}{u+2}\right|$ **con il modulo**. Togliendolo si ottiene $\frac{u-2}{u+2} = Ce^{4\arctan t}$ con $C\neq0$ di **qualsiasi segno**, quindi $u = 2\,\dfrac{1+Ce^{4\arctan t}}{1-Ce^{4\arctan t}}$. Senza modulo si perdono le soluzioni con $-2<u<2$.
+- **07/09/2026, punto (iii)** ($u(-2) = 2$): $2$ è una soluzione costante, quindi $u(t) = 2$ per ogni $t\in\mathbb R$. Sostituendo nella formula col logaritmo verrebbe $\log0$.` },
+
 ]});

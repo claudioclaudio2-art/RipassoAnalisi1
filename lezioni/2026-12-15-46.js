@@ -90,6 +90,26 @@ dove $Q$ è un **polinomio dello stesso grado** di $P(t)$ e $r\in\lbrace0,1,2\rb
 
 (Negli appunti c'è scritto $r\in\lbrace1,1\rbrace$: è una svista, va letto $r\in\lbrace1,2\rbrace$. Qui $\beta$ indica l'altra radice di $p$, non il $\beta$ del caso 3 delle omogenee. Il metodo è dato senza dimostrazione.)` },
 
+{ t: "oss", titolo: R`Soluzione particolare: la versione di Barilari (lezione di esercizi del 18/12)`, testo: R`
+**Non è negli appunti del prof:** questa forma è stata vista solo con Barilari il 18/12/2026. È un caso particolare del metodo per somiglianza qui sopra.
+
+Barilari scrive le costanti dell'omogenea come $c_1,c_2$ (il prof: $k_1,k_2$) e l'esponente della forzante come $\mu$ (il prof: $\alpha$). Per $au''+bu'+cu = e^{\mu t}$, dette $\lambda_1,\lambda_2$ le soluzioni di $ax^2+bx+c = 0$:
+- $\mu\neq\lambda_1$, $\mu\neq\lambda_2$ $\Longrightarrow$ $u_p(t) = c\,e^{\mu t}$;
+- $\mu = \lambda_1$, $\mu\neq\lambda_2$ $\Longrightarrow$ $u_p(t) = c\,t\,e^{\mu t}$;
+- $\mu = \lambda_1 = \lambda_2$ $\Longrightarrow$ $u_p(t) = c\,t^2e^{\mu t}$.
+
+Sono i casi $r = 0,1,2$ del prof. Struttura: tutte le soluzioni sono $S_E = u_p+S_H$ (particolare $+$ omogenea).
+
+**Scorciatoia** (conseguenza della verifica del caso 1 dell'omogenea): se $p(\mu)\neq0$ allora $u_p = \dfrac{e^{\mu t}}{p(\mu)}$, perché per $u = Ce^{\mu t}$ si ha $au''+bu'+cu = C\,e^{\mu t}(a\mu^2+b\mu+c) = C\,e^{\mu t}p(\mu)$, quindi basta $C = \frac1{p(\mu)}$.
+
+**Attenzione.**
+- Con una **costante** $c$ funziona solo se la forzante è $e^{\mu t}$ senza polinomio davanti. Se c'è un polinomio serve $Q(t)$ dello stesso grado, come dice il prof. Esempio dall'appello 30/06/2025: $y''-y = t$ ha $\alpha = 0$ e $P(t) = t$; si cerca $u_p = At+B$ e si trova $u_p = -t$, mentre con $u_p = c$ non si arriva al risultato.
+- Negli appunti del 18/12 manca il caso $\Delta<0$ dell'omogenea: vale quello del prof, $u = e^{\alpha t}\big(k_1\cos(\beta t)+k_2\sin(\beta t)\big)$.
+
+**Esempio (Barilari, appello 09/02/2026).** $u''-2ku'+k^2u = e^{4t}$. Il polinomio caratteristico è $(x-k)^2$, quindi $u_{om} = c_1e^{kt}+c_2te^{kt}$.
+- $k\neq4$: $u_p = \dfrac{e^{4t}}{(k-4)^2}$ (per $k = 1$: $u_p = \frac19e^{4t}$).
+- $k = 4$: $\mu = 4$ è radice doppia, $u_p = c\,t^2e^{4t}$ con $c = \frac12$.` },
+
 { t: "es", titolo: R`Problema di Cauchy $u''-3u'+2u = e^t$, $u(0) = 0$, $u'(0) = 1$`, testo: R`
 Risolvere
 $$(P)\ \begin{cases}u''-3u'+2u = e^t & t\in\mathbb R\\ u(0) = 0\\ u'(0) = 1.\end{cases}$$
